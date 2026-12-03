@@ -1,0 +1,22 @@
+# Competition data: provided by Travelers, not redistributable
+2026-travelers-umc/
+*.csv
+*.npy
+*.npz
+
+# Generated outputs (predictions and logs built from the data)
+outputs/*
+!outputs/deck/
+outputs/deck/*
+!outputs/deck/*.png
+!outputs/params_v1.json
+!outputs/params_v2.json
+
+# Internal team notes
+presentation/team_split_and_code_guide.md
+
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.claude/

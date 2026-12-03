@@ -1,0 +1,15 @@
+<section id="approach">
+<div class="head">
+<p class="eyebrow">APPROACH</p>
+<h2 class="title">We followed SEMMA, and every change had to win on the same folds</h2>
+</div>
+<div class="grid5">
+<div class="card in" style="--i:0"><p class="tag">S</p><h3 class="ct">Sample</h3><p class="cb">Held the validation file back until the first model, then used stratified 5-fold CV on all 29,496 labeled quotes.</p></div>
+<div class="card in" style="--i:1"><p class="tag">E</p><h3 class="ct">Explore</h3><p class="cb">Checked splits, drift and leakage. Found an age window, a vehicle-driver gap and shifts in 2016 and 2017.</p></div>
+<div class="card in" style="--i:2"><p class="tag">M</p><h3 class="ct">Modify</h3><p class="cb">Rolled drivers and vehicles up to one row per quote. Built 116 candidate features and kept 41.</p></div>
+<div class="card in" style="--i:3"><p class="tag">M</p><h3 class="ct">Model</h3><p class="cb">Compared seven model families, tuned with Optuna, and blended four models.</p></div>
+<div class="card in" style="--i:4"><p class="tag">A</p><h3 class="ct">Assess</h3><p class="cb">AUC, top-decile precision, lift, calibration, segment checks and three leaderboard submissions.</p></div>
+</div>
+<p class="lead">The rule for every step: a change stays only if it beats the previous version on the same cross-validation folds by more than twice its standard error.</p>
+<aside>We used SEMMA end to end. Sample: we kept the validation file untouched until our first model, so we had one honest score, then pooled train and validation for 5-fold cross-validation. Explore: we checked the splits for drift and leakage and found the three patterns we will show later. Modify: we turned three tables into one row per quote and built 116 candidate features. Model: seven model families, then a four-model blend. Assess: AUC, top-decile precision, lift, calibration and segment checks. The discipline that tied it together: every change was compared on identical folds, with a paired difference and its standard error.</aside>
+</section>

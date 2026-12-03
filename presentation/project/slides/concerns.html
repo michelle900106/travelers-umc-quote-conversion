@@ -1,0 +1,13 @@
+<section id="concerns">
+<div class="head">
+<p class="eyebrow">CONCERNS</p>
+<h2 class="title">Four concerns to settle before deployment</h2>
+</div>
+<div class="grid2">
+<div class="card"><h3 class="ct">Fairness</h3><p class="cb">Age, education, credit and ZIP can stand in for protected traits. Gender is not an input; across gender mixes, AUC is 0.71–0.72 and calibration within 0.5 points.</p></div>
+<div class="card"><h3 class="ct">Who gets called</h3><p class="cb">Under-35 households are 36% of quotes, yet only 3% of them score in the top decile. A score-only call list would rarely reach them.</p></div>
+<div class="card"><h3 class="ct">Stability</h3><p class="cb">Key effects switched on and off by year. Retrain quarterly and track lift by segment; Wisconsin and Florida are weakest (AUC 0.67, 0.70).</p></div>
+<div class="card"><h3 class="ct">Leakage and data quality</h3><p class="cb">Confirm every input exists at quote time. Vehicle rows match the vehicle count on only 20% of quotes.</p></div>
+</div>
+<aside>Concerns. Fairness first: we never used gender, and the model performs and calibrates about equally across male, female and mixed households. But age, education, credit and ZIP can all proxy for protected characteristics, so a compliance review is needed before this drives pricing or marketing decisions. Related: under-35 households are 36 percent of quotes, yet only 3 percent of them score in the top decile, so a call list built purely on the score would almost never call young customers; BlueShell may want a floor of outreach for every segment. Stability: effects turned on and off by year, so we would retrain quarterly and watch lift by state. And data: every input must exist at the moment of scoring, and the vehicle table does not agree with the vehicle count field for 80 percent of quotes.</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="appendix">
+<div class="head">
+<p class="eyebrow">APPENDIX</p>
+<h2 class="title">Pipeline and settings</h2>
+</div>
+<table class="tbl" style="font-size:24px">
+<tr><th style="width:18%">Stage</th><th style="width:82%">Detail</th></tr>
+<tr><td>Data</td><td>22,122 training and 7,374 validation quotes with labels; 7,375 holdout quotes scored</td></tr>
+<tr><td>Features</td><td>41 features plus out-of-fold target encodings of ZIP3, vehicle make and carrier × year (smoothing 50)</td></tr>
+<tr><td>Price gap</td><td>Cross-fitted LightGBM regression of log premium on rating factors; gap = actual − expected</td></tr>
+<tr><td>LightGBM</td><td>Learning rate 0.022, 350 trees, 16 leaves, min leaf 237, column sample 0.42, L2 9.4</td></tr>
+<tr><td>XGBoost</td><td>Learning rate 0.014, 650 trees, depth 5, min child weight 30, column sample 0.21</td></tr>
+<tr><td>CatBoost</td><td>800 iterations, learning rate 0.03, depth 4, L2 8, feature sample 0.5</td></tr>
+<tr><td>Compact GLM</td><td>About 30 standardized step and interaction terms, L2-regularized logistic regression (C = 0.3)</td></tr>
+<tr><td>Blend</td><td>Equal average of probabilities; boosters averaged over 5 seeds (CatBoost 3)</td></tr>
+<tr><td>Software</td><td>Python 3.14, LightGBM, XGBoost, CatBoost, scikit-learn, Optuna, SHAP</td></tr>
+</table>
+<aside>Reference slide for questions about settings. The price gap is the difference between a quote’s actual log premium and what a model expects from rating factors alone, cross-fitted so a quote’s own premium never shapes its expectation.</aside>
+</section>

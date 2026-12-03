@@ -1,0 +1,29 @@
+<section id="overfitting">
+<div class="head">
+<p class="eyebrow">ASSESS · OVERFITTING</p>
+<h2 class="title">Every guard against overfitting, and the proof it held</h2>
+</div>
+<div class="row">
+<div class="card" style="width:760px">
+<h3 class="ct">Guards</h3>
+<ul class="bul-sm">
+<li>Repeated stratified 5-fold CV; every comparison paired on identical folds</li>
+<li>Target encodings and the price model fit only inside training folds</li>
+<li>Selection folds kept separate from scoring folds</li>
+<li>At least 237 quotes per leaf, L2 penalties, feature subsampling, 5-seed averaging</li>
+<li>Validation file untouched until the first model</li>
+<li>Never tuned to the leaderboard</li>
+</ul>
+</div>
+<div class="col">
+<table class="tbl">
+<tr><th style="width:8%">#</th><th style="width:48%">Main change</th><th style="width:20%">CV AUC</th><th style="width:24%">Leaderboard</th></tr>
+<tr><td>1</td><td>Boosted blend, 35 features</td><td>0.702</td><td>0.718</td></tr>
+<tr><td>2</td><td>Vehicle-driver gap, year effects, re-selection</td><td>0.714</td><td>0.729</td></tr>
+<tr class="hl"><td>3</td><td>Three-driver era effect, compact GLM</td><td>0.716</td><td>0.730</td></tr>
+</table>
+<p class="note">CV is 5-fold on all labeled quotes; submission 1 measured with its LightGBM member. Our first model scored 0.705 in CV and 0.699 on the untouched validation file.</p>
+</div>
+</div>
+<aside>How we guarded against overfitting. Every comparison used the same folds, so differences are paired and we could compute a standard error for each one. Anything learned from the target, like the ZIP encodings, was fit only inside the training fold. Feature selection used different folds from the ones we scored on. The models are heavily regularized. And the proof: the right-hand table. Every time our cross-validated AUC went up, the leaderboard went up by about the same amount, and our first model lost only 0.006 between CV and the untouched validation file. We never chose a model because of a leaderboard number.</aside>
+</section>

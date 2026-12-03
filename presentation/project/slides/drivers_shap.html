@@ -1,0 +1,15 @@
+<section id="drivers_shap">
+<div class="head">
+<p class="eyebrow">WHAT EXPLAINS THE PREDICTION</p>
+<h2 class="title">Household shape explains more than price or channel</h2>
+</div>
+<div class="row-center">
+<img class="chart" src="/_blob/2877cbf39242122a9bf23a2c63683b6c" alt="Horizontal bar chart of each feature family's share of mean absolute SHAP: household age 35 to 50 17%, vehicles vs drivers 12%, prior carrier 10%, price level 9%, catastrophe zone 9%, education from 2017 8%, location 7%, vehicle make 6%, credit 6%, discount and home bundle 5%, coverage 4%, drivers and dependents 4%, driver safety and parking 2%, quote year 1%" style="width:900px;height:608px">
+<div class="col">
+<div class="card"><h3 class="ct">Household shape leads</h3><p class="cb">The age window and the vehicle-driver gap carry 29% of all attributions.</p></div>
+<div class="card"><h3 class="ct">Price and risk next</h3><p class="cb">Prior carrier 10%, price level 9%, catastrophe zone 9%, credit 6%.</p></div>
+<div class="card"><h3 class="ct">Channel never made it in</h3><p class="cb">Bind rates by channel span only 10.9%–11.8%, so channel failed selection.</p></div>
+</div>
+</div>
+<aside>To interpret the boosters we used SHAP on the LightGBM member, fit to all labeled quotes, summing SHAP values within each feature family, and grouped related features into business families so the chart reads as drivers, not column names. Household shape leads: the age window and whether there are enough vehicles for the drivers together account for 29 percent. Then the price and risk block: prior carrier, price level, catastrophe zone and credit. Notice what is missing: quote channel and multi-carrier shopping. Their bind rates differ by less than one point, so they never passed selection. The next three slides show the top patterns in the raw data, so you can see they are real and not a model artifact.</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="methods">
+<div class="head">
+<p class="eyebrow">MODEL · METHODS CONSIDERED</p>
+<h2 class="title">Gradient boosting beat every alternative we tried</h2>
+</div>
+<table class="tbl">
+<tr><th style="width:27%">Method</th><th style="width:13%">CV AUC</th><th style="width:18%">Top-decile precision</th><th style="width:42%">What we saw</th></tr>
+<tr><td>Decision tree</td><td>0.659</td><td>23.2%</td><td>Too coarse; splits change with the sample</td></tr>
+<tr><td>Logistic regression</td><td>0.690</td><td>27.6%</td><td>Misses thresholds and interactions</td></tr>
+<tr><td>Random forest</td><td>0.692</td><td>27.3%</td><td>Averaging blurs sharp effects</td></tr>
+<tr><td>Spline logistic</td><td>0.694</td><td>27.7%</td><td>Curves, but no interactions</td></tr>
+<tr><td>XGBoost</td><td>0.702</td><td>28.7%</td><td>Strong and fast</td></tr>
+<tr><td>LightGBM</td><td>0.703</td><td>28.6%</td><td>Strong; fastest to iterate</td></tr>
+<tr><td>CatBoost</td><td>0.703</td><td>29.0%</td><td>Strong; about 100× slower to train</td></tr>
+<tr class="hl"><td>Blend of the three</td><td>0.705</td><td>–</td><td>Errors partly cancel</td></tr>
+</table>
+<p class="note">Same 35 features and same 10 folds on the 22,122 training quotes. Considered but not tried: neural networks (about 2,500 binds is little data for them), SVM, k-NN and explainable boosting machines.</p>
+<aside>We compared seven families on the same features and the same ten folds. A single tree is too coarse. Logistic regression and random forests land around 0.69. The three gradient boosting libraries cluster at 0.702 to 0.703, and a simple average of the three edges higher. We considered neural networks but with only about 2,500 binds in the training file they would mostly fit noise; SVM and k-NN do not handle mixed categorical data well. Explainable boosting machines would be our next try if interpretability were the top priority.</aside>
+</section>

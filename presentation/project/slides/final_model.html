@@ -1,0 +1,25 @@
+<section id="final_model">
+<div class="head">
+<p class="eyebrow">MODEL · WHAT WE CHOSE</p>
+<h2 class="title">Final model: three boosters and a compact GLM, equal weights</h2>
+</div>
+<div class="row">
+<div class="grid2" style="width:980px">
+<div class="card"><p class="num-sm">0.714</p><h3 class="ct">LightGBM</h3><p class="cb">350 trees, 16 leaves, at least 237 quotes per leaf</p></div>
+<div class="card"><p class="num-sm">0.715</p><h3 class="ct">XGBoost</h3><p class="cb">650 trees, depth 5, 21% of features per tree</p></div>
+<div class="card"><p class="num-sm">0.713</p><h3 class="ct">CatBoost</h3><p class="cb">800 trees, depth 4, native categorical handling</p></div>
+<div class="card"><p class="num-sm">0.711</p><h3 class="ct">Compact GLM</h3><p class="cb">About 30 step and interaction terms, L2-regularized</p></div>
+</div>
+<div class="card-accent" style="flex:1">
+<p class="num-sm">0.716</p>
+<h3 class="ct">The blend, and why</h3>
+<ul class="bul-sm">
+<li>Boosters capture thresholds and interactions such as the age window</li>
+<li>The GLM is stable and explainable; adding it raised AUC by 0.0026</li>
+<li>Equal weights: every mix we tried was within 0.0002</li>
+<li>Tuned with Optuna on repeated CV; each booster averaged over 5 seeds</li>
+</ul>
+</div>
+</div>
+<aside>All AUCs on this slide are out-of-fold on the 29,496 labeled quotes. Our final model averages four members. The three gradient boosting libraries are each around 0.714. The surprise was the compact GLM: about 30 hand-built terms, the steps and year interactions we found in exploration, scores 0.711 on its own, nearly as well as the boosters. Because it makes different errors, adding it to the blend raised AUC by 0.0026. We used equal weights: every weighting we tried was within 0.0002, so picking a fancy one would only fit noise. Hyperparameters came from Optuna on repeated CV, and each booster is averaged over five random seeds.</aside>
+</section>

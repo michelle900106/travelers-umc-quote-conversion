@@ -1,0 +1,27 @@
+<section id="data_guard">
+<div class="head">
+<p class="eyebrow">SAMPLE &amp; EXPLORE</p>
+<h2 class="title">One row per quote, and four fields we refused to use</h2>
+</div>
+<div class="row">
+<div class="card" style="width:640px">
+<h3 class="ct">From three tables to one</h3>
+<ul class="bul-sm">
+<li>Each quote joined to its 2.2 drivers and 3.4 vehicles on average</li>
+<li>Drivers split into adults and dependents (ages 18–25), then summarized</li>
+<li>Driver ages over 100 set to missing; no duplicate quotes; no ID shared across files</li>
+<li>Train vs holdout drift: largest KS statistic 0.013 on any policy field</li>
+</ul>
+</div>
+<div class="col">
+<table class="tbl">
+<tr><th style="width:36%">Excluded field</th><th style="width:64%">Why</th></tr>
+<tr><td style="width:36%">POLICY_ID</td><td style="width:64%">Numbered in state blocks. Its AUC of 0.52 is a proxy for state, not behavior</td></tr>
+<tr><td>CALL_NOTE</td><td>Training file only, and written after the outcome: bound quotes also carry a “why not bound”</td></tr>
+<tr><td>DAYS_TO_FOLLOWUP</td><td>Measured after the quote, and added no lift in cross-validation</td></tr>
+<tr><td>MONTHLY_PREMIUM, CREDIT_SCORE_SCALED</td><td>Exact rescalings of the quoted premium and credit score</td></tr>
+</table>
+</div>
+</div>
+<aside>The data come as three tables: policies, drivers and vehicles. We rolled drivers and vehicles up to one row per quote. A key early insight: a household is one or two adults plus dependents aged 18 to 25, so we summarized adults and dependents separately. We also checked that the three files come from the same distribution: the largest drift statistic on any field was 0.013. Then four exclusions. POLICY_ID looks predictive, but IDs are assigned in state blocks, so it only re-encodes state. The call note exists only in training, and even bound quotes have a reason they did not bind, so it is written after the fact. Days to follow-up happens after the quote and added nothing. Two more fields are exact copies of others.</aside>
+</section>

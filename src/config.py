@@ -1,0 +1,21 @@
+"""Final variable list shared by model selection, tuning, assessment, and submission."""
+
+SELECTED = ['DRV_AGE_MEAN', 'PRIOR_CARRIER_GRP', 'DRV_EDU_SHARE', 'QUOTE_YEAR', 'CAT_ZONE', 'DISCOUNT_IND', 'VEH_ROWS', 'DRV_DEPENDENT_CNT',
+            'COV_PKG_TYPE', 'VEH1_MAKE', 'DRV_YOUNG_CNT', 'VEH_MAKE_NUNIQUE', 'NUM_DRIVERS', 'ZIP_QUOTES', 'VEH_AGE_MIN', 'ADULT_AGE_DIST42',
+            'PREMIUM_PER_DRIVER', 'VEH_SAFETY_MIN', 'VEH_MILES_SUM', 'EXPECTED_LOG_PREMIUM', 'ADULT_EDU_SHARE', 'DRV_SAFETY_MEAN',
+            'PRIMARY_PARKING', 'VEH1_AGE', 'DRV_AGE_MIN', 'ADULT_AGE_MEAN', 'EDU_TOTAL', 'HOME_POLICY_IND']
+CROSSES = ['ERA_2017P', 'EDU_X_ERA', 'EDU_MAJORITY_X_ERA', 'DISC_X_2016', 'HOME_X_2016', 'PREM_X_EARLY', 'AGE_PEAK_35_50']
+ROUND2 = ['VEH_MINUS_DRV', 'VEH_LT_DRV', 'VEH_DRV_CLOSE', 'IS_2016', 'COV_ORD', 'COV_X_2016', 'CAT_X_2016', 'CREDIT_X_EARLY', 'NY_X_ERA', 'FL_X_ERA', 'AGE_WINDOW']
+FEATURES_V1 = SELECTED + CROSSES
+FEATURES = SELECTED + CROSSES + ROUND2
+TE_COLS = ['ZIP3']
+# Re-selected on train + validate (outputs/18_permutation_round2.csv, t > 1).
+FEATURES_V2 = ['PRIOR_CARRIER_GRP', 'PREM_X_EARLY', 'VEH_MINUS_DRV', 'CAT_ZONE', 'EDU_X_ERA', 'AGE_WINDOW', 'DISC_X_2016', 'CREDIT_X_EARLY', 'AGE_PEAK_35_50',
+               'VEH1_MAKE', 'VEH_LT_DRV', 'VEH_DRV_CLOSE', 'PREMIUM_PER_DRIVER', 'COV_X_2016', 'EDU_MAJORITY_X_ERA', 'CAT_X_2016', 'QUOTE_YEAR', 'ZIP_QUOTES',
+               'DRV_EDU_SHARE', 'VEH_ROWS', 'VEH_SAFETY_MIN', 'DISCOUNT_IND', 'EXPECTED_LOG_PREMIUM', 'DRV_YOUNG_CNT', 'DRV_SAFETY_MEAN', 'DRV_DEPENDENT_CNT',
+               'PRIMARY_PARKING', 'HOME_X_2016', 'ADULT_AGE_DIST42', 'NY_X_ERA', 'ERA_2017P', 'VEH1_AGE', 'VEH_MAKE_NUNIQUE', 'NUM_DRIVERS', 'COV_PKG_TYPE', 'IS_2016']
+TE_COLS_V2 = ('ZIP3', 'VEH1_MAKE', 'CARRIER_YEAR')
+FEATURES_V3 = FEATURES_V2 + ['EDU_23_X_ERA', 'DRV_X_ERA', 'DRV3_OK_X_ERA', 'VEHDIFF_X_ERA', 'EDUN_X_ERA']
+
+LGB_BASE = dict(objective="binary", learning_rate=0.03, num_leaves=15, min_child_samples=60, subsample=0.8, subsample_freq=1, colsample_bytree=0.4,
+                reg_lambda=5.0, cat_smooth=30, min_data_per_group=100, cat_l2=10, max_cat_to_onehot=8, n_estimators=230, verbose=-1, n_jobs=8)

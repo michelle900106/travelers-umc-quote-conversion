@@ -1,0 +1,17 @@
+<section id="evaluation">
+<div class="head">
+<p class="eyebrow">ASSESS · EVALUATION</p>
+<h2 class="title">The ranking and the probabilities both hold up out of fold</h2>
+</div>
+<div class="row-center">
+<img class="chart" src="/_blob/8f6099f5796d67e412d6e4aa80c4bb17" alt="Bar chart of observed bind rate by score decile from 30% in decile 1 down to 2% in decile 10, against an 11.2% average" style="width:611px;height:480px">
+<img class="chart" src="/_blob/1c1f5656f36ed9b5c916c10be85e9919" alt="Calibration plot: mean predicted vs observed bind rate for each score decile, all points close to the diagonal" style="width:517px;height:480px">
+<div class="col">
+<div><p class="num-sm">0.716</p><p class="numlabel">AUC-ROC</p></div>
+<div><p class="num-sm">30.4%</p><p class="numlabel">Top-decile precision, 2.7× lift</p></div>
+<div><p class="num-sm">3.6%</p><p class="numlabel">Bind rate in the bottom 30%</p></div>
+</div>
+</div>
+<p class="note">Out-of-fold on 29,496 quotes. First model on the untouched validation file: AUC 0.699, precision 26.8%.</p>
+<aside>The two charts the brief asked for. Left, the lift chart: the top decile binds at 30 percent, 2.7 times the average, and it falls steadily to 2 percent in the bottom decile. The top three deciles hold 57 percent of all binds; the bottom three convert at only 3.6 percent. Right, calibration: predicted and observed rates sit on the diagonal, within 1.5 points in every decile, so the scores can be read as probabilities, for example to estimate expected binds from a callback list. For full transparency: our very first model, scored once on the untouched validation file, had AUC 0.699 and top-decile precision 26.8 percent.</aside>
+</section>

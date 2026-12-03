@@ -1,0 +1,15 @@
+<section id="feature_journey">
+<div class="head">
+<p class="eyebrow">MODIFY · FEATURE ENGINEERING</p>
+<h2 class="title">Feature engineering added 0.07 AUC before any tuning</h2>
+</div>
+<div class="row-center">
+<img class="chart" src="/_blob/0babfa1ba9887a0d87fd18d6f5aaab6f" alt="Bar chart of cross-validated AUC rising from 0.633 with policy fields only to 0.668 with the driver table, 0.675 with vehicles, 0.683 with dates and ratios, 0.691 with ZIP-area encoding, 0.695 after variable selection and 0.703 with year interactions" style="width:1000px;height:577px">
+<div class="col">
+<div class="card"><h3 class="ct">Driver table: +0.034</h3><p class="cb">The largest single gain. It holds household age and education.</p></div>
+<div class="card"><h3 class="ct">ZIP area, encoded in-fold</h3><p class="cb">Bind rate by 3-digit ZIP, smoothed and fit only on training folds.</p></div>
+<div class="card"><h3 class="ct">Later rounds: 0.702 → 0.716</h3><p class="cb">Vehicle-driver gap, more year effects, the GLM member.</p></div>
+</div>
+</div>
+<aside>This is how the features earned their place, each bar on the same ten folds. Policy fields alone give 0.633. The driver table is the largest jump, plus 0.034, because it carries household age and education. ZIP-area encoding is the bind rate per three-digit ZIP, smoothed toward the average and always computed inside the training fold, so a quote never sees its own outcome. Year interactions were the last big step. After our first submission we pooled train and validation and found more: the vehicle-versus-driver gap and further year effects took cross-validated AUC from 0.702 to 0.716.</aside>
+</section>

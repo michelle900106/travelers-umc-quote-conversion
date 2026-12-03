@@ -1,0 +1,15 @@
+<section id="assumptions">
+<div class="head">
+<p class="eyebrow">ASSESS · TESTING THE ASSUMPTIONS</p>
+<h2 class="title">Six assumptions, each with a test and a result</h2>
+</div>
+<div class="grid3">
+<div class="card"><h3 class="ct">Train and holdout match</h3><p class="cb">KS test on every policy field</p><p class="res">Largest KS: 0.013</p></div>
+<div class="card"><h3 class="ct">Quotes are independent</h3><p class="cb">Duplicate and cross-file ID checks</p><p class="res">0 duplicates, 0 shared IDs</p></div>
+<div class="card"><h3 class="ct">No label leakage</h3><p class="cb">Shuffle the labels, rerun the whole pipeline</p><p class="res">AUC 0.502, chance level</p></div>
+<div class="card"><h3 class="ct">Probabilities are calibrated</h3><p class="cb">Predicted vs observed by score decile</p><p class="res">Within 1.5 points in every decile</p></div>
+<div class="card"><h3 class="ct">Nothing left unmodeled</h3><p class="cb">Residual scans, then extra boosting on top of the blend</p><p class="res">No cell beyond noise; AUC fell</p></div>
+<div class="card"><h3 class="ct">CV predicts new data</h3><p class="cb">CV gains compared with leaderboard gains</p><p class="res">+0.012 CV, +0.011 leaderboard</p></div>
+</div>
+<aside>Judges asked how we tested the assumptions. Boosting makes few distributional assumptions, so we tested the ones our conclusions depend on. One: the holdout looks like training; the largest drift statistic on any field is 0.013. Two: rows are independent; no duplicate quotes and no shared IDs. Three: no leakage; with shuffled labels the full pipeline, including target encoding, gives 0.502. Four: calibration; predicted and observed agree within 1.5 points in every decile. Five: nothing systematic left; residual scans found no cell beyond noise, and boosting further on top of our blend made it worse. Six: cross-validation predicts new data; our CV gain from submission one to two was 0.012 and the leaderboard moved 0.011. For the GLM member, we checked functional form: step terms scored 0.7105 against 0.7101 for smooth splines.</aside>
+</section>

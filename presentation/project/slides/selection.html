@@ -1,0 +1,17 @@
+<section id="selection">
+<div class="head">
+<p class="eyebrow">MODIFY · VARIABLE SELECTION</p>
+<h2 class="title">Variables earned their place on held-out folds</h2>
+</div>
+<div class="grid4">
+<div class="card"><p class="tag">1 · CANDIDATES</p><h3 class="ct">116 features</h3><p class="cb">Driver and vehicle summaries, ratios, a price gap, ZIP context and year interactions</p></div>
+<div class="card"><p class="tag">2 · PERMUTATION</p><h3 class="ct">Shuffle and re-score</h3><p class="cb">Each feature shuffled on held-out folds over 15 fits; kept if AUC fell by more than one standard error</p></div>
+<div class="card"><p class="tag">3 · RESIDUAL SCANS</p><h3 class="ct">Look for misses</h3><p class="cb">Bind rate minus prediction in every pair of binned features; a cell beyond the noise maximum became a feature</p></div>
+<div class="card"><p class="tag">4 · PAIRED TEST</p><h3 class="ct">41 features kept</h3><p class="cb">Plus 3 target encodings. Every addition had to gain more than 2 standard errors on the same folds</p></div>
+</div>
+<div class="grid2">
+<div class="card-accent"><h3 class="ct">Fewer variables scored higher</h3><p class="cb">Cutting 93 features to 29 raised CV AUC from 0.688 to 0.695: the extra columns were mostly noise.</p></div>
+<div class="card-accent"><h3 class="ct">A scan found our best feature</h3><p class="cb">Drivers outnumbering vehicles stood out at z = 5.6. As a feature it added 0.007 AUC.</p></div>
+</div>
+<aside>Variable selection was evidence-based, not by eye. We generated 116 candidates. Permutation importance: shuffle one feature on held-out folds and see how much AUC falls, repeated over 15 fits, with selection folds different from scoring folds. Residual scans: compare actual and predicted bind rates in every pair of binned variables; tens of thousands of cells, so we only acted on a cell beyond what noise alone would produce. That is how we found the vehicle-driver gap. And every addition had to pass a paired test on identical folds. The lesson: cutting from 93 to 29 features made the model better.</aside>
+</section>
