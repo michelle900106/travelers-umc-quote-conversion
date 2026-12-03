@@ -65,4 +65,4 @@ PYTHONPATH=src python src/final3.py
 
 ## Team
 
-High Five, University of Connecticut: *add team member names here*
+High Five, University of Connecticut
